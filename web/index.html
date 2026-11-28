@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Budget">
+  <title>Budget</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1 id="screen-title">Budget</h1>
+    <div class="month-switch" id="month-switch">
+      <button type="button" class="icon-btn" data-month="-1" aria-label="Mois précédent">‹</button>
+      <button type="button" class="month-label" id="month-label" data-month="0" aria-label="Revenir au mois en cours"></button>
+      <button type="button" class="icon-btn" data-month="1" aria-label="Mois suivant">›</button>
+    </div>
+  </header>
+
+  <main id="screen" class="screen" aria-live="polite"></main>
+
+  <button type="button" class="fab" id="fab" aria-label="Ajouter une opération">+</button>
+
+  <nav class="tabbar" id="tabbar" aria-label="Navigation principale"></nav>
+
+  <dialog id="sheet" class="sheet" aria-labelledby="sheet-title">
+    <form id="tx-form" novalidate>
+      <div class="sheet-head">
+        <h2 id="sheet-title">Nouvelle opération</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Fermer">✕</button>
+      </div>
+
+      <div class="segmented" role="radiogroup" aria-label="Type d'opération">
+        <label><input type="radio" name="kind" value="expense" checked><span>Dépense</span></label>
+        <label><input type="radio" name="kind" value="income"><span>Revenu</span></label>
+        <label><input type="radio" name="kind" value="refund"><span>Rembours.</span></label>
+      </div>
+
+      <label class="field">
+        <span>Montant (€)</span>
+        <input name="amount" class="amount-big" inputmode="decimal" placeholder="0,00" autocomplete="off">
+      </label>
+      <label class="field">
+        <span>Date</span>
+        <input name="date" type="date">
+      </label>
+      <label class="field" data-kinds="expense refund">
+        <span>Catégorie</span>
+        <select name="cat"></select>
+      </label>
+      <label class="field" data-kinds="expense refund">
+        <span>Poste</span>
+        <select name="poste"></select>
+      </label>
+      <label class="field" data-kinds="income">
+        <span>Source</span>
+        <select name="source"></select>
+      </label>
+      <label class="field">
+        <span>Libellé (facultatif)</span>
+        <input name="note" maxlength="60" autocomplete="off" placeholder="Ex. Supermarché">
+      </label>
+      <label class="check">
+        <input type="checkbox" name="pending">
+        <span>En attente : chèque ou paiement pas encore débité</span>
+      </label>
+
+      <p class="form-error" id="form-error" role="alert"></p>
+
+      <div class="sheet-actions">
+        <button type="button" class="btn btn-danger" data-delete hidden>Supprimer</button>
+        <button type="submit" class="btn">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="data/demo.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

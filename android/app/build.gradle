@@ -1,0 +1,60 @@
+plugins {
+    id "com.android.application"
+}
+
+// Numéro de version fourni par la CI (GitHub Actions), valeurs locales par défaut.
+def vCode = (project.findProperty("versionCode") ?: "1") as Integer
+def vName = (project.findProperty("versionName") ?: "0.1.0") as String
+
+android {
+    namespace "com.budget.app"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.budget.app"
+        minSdk 24
+        targetSdk 35
+        versionCode vCode
+        versionName vName
+    }
+
+    // Clé de signature commune à toutes les versions (fournie par les secrets GitHub).
+    signingConfigs {
+        release {
+            def ks = System.getenv("KEYSTORE_PATH")
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv("KEYSTORE_PASSWORD")
+                keyAlias System.getenv("KEY_ALIAS")
+                keyPassword System.getenv("KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (System.getenv("KEYSTORE_PATH")) signingConfig signingConfigs.release
+        }
+    }
+
+    // Les fichiers de ../web sont embarqués tels quels dans l'APK.
+    sourceSets {
+        main.assets.srcDirs += ["../../web"]
+    }
+
+    // L'APK est distribué hors Play Store : on ne bloque pas le build sur les avertissements lint.
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation "androidx.webkit:webkit:1.11.0"
+}
