@@ -59,6 +59,7 @@
 
 ## 5. Données
 - Stockage : **local uniquement** sur le téléphone (pas de compte, pas de serveur)
+- Usage familial : **chacun son propre budget** sur son téléphone, pas de budget commun (décidé le 28/11/2026)
 - Montants en centimes ; un poste garde le même identifiant d'un mois à l'autre
 
 ## 6. Contraintes

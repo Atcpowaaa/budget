@@ -13,7 +13,9 @@ Ouvre le lien de l'appli (rubrique **Pages** du dépôt, ou le lien qu'on t'a en
 
 **Android (Chrome)**
 1. Menu **⋮** > **Installer l'application** (ou **Ajouter à l'écran d'accueil**).
-2. Autre possibilité : télécharger l'APK dans la rubrique **Releases** du dépôt.
+2. Lance l'appli depuis son icône : elle marche aussi sans connexion.
+
+> L'APK de la rubrique **Releases** n'est pas encore installable (il n'est pas encore signé) : utilise la méthode ci-dessus.
 
 ## Tes données
 
